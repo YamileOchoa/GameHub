@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AutoMapper 16 muestra una advertencia de licencia en el log: es normal en desarrollo -->
+    <PackageReference Include="AutoMapper" Version="16.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GameHub.Datos\GameHub.Datos.csproj" />
+  </ItemGroup>
+
+</Project>

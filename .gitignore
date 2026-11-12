@@ -1,0 +1,20 @@
+## Compilación
+bin/
+obj/
+*.user
+*.suo
+
+## Editores
+.vs/
+.vscode/
+.idea/
+
+## Secretos y configuración local (nunca subir cadenas de conexión)
+secrets.json
+appsettings.Development.json
+appsettings.Local.json
+*.pubxml
+
+## Otros
+*.log
+*.zip
