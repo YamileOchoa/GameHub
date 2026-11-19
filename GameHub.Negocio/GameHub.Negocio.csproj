@@ -9,6 +9,8 @@
   <ItemGroup>
     <!-- AutoMapper 16 muestra una advertencia de licencia en el log: es normal en desarrollo -->
     <PackageReference Include="AutoMapper" Version="16.*" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.*" />
   </ItemGroup>
 
   <ItemGroup>
