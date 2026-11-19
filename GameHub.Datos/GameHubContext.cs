@@ -22,6 +22,8 @@ public partial class GameHubContext : DbContext
 
     public virtual DbSet<Videojuego> Videojuegos { get; set; }
 
+    public virtual DbSet<Usuario> Usuarios { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Estudio>(entity =>
@@ -35,6 +37,17 @@ public partial class GameHubContext : DbContext
             entity.Property(e => e.Nombre).HasMaxLength(100);
             entity.Property(e => e.Pais).HasMaxLength(60);
             entity.Property(e => e.SitioWeb).HasMaxLength(200);
+        });
+
+       
+        modelBuilder.Entity<Usuario>(e =>
+        {
+            e.ToTable("Usuarios");
+            e.HasKey(u => u.Id);
+            e.HasIndex(u => u.Correo).IsUnique();
+            e.Property(u => u.Correo).HasMaxLength(150);
+            e.Property(u => u.ClaveHash).HasMaxLength(100);
+            e.Property(u => u.Rol).HasMaxLength(30);
         });
 
         modelBuilder.Entity<Videojuego>(entity =>
@@ -59,6 +72,8 @@ public partial class GameHubContext : DbContext
 
         OnModelCreatingPartial(modelBuilder);
     }
+
+    
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
