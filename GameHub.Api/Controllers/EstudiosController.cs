@@ -1,6 +1,8 @@
+using GameHub.Entidades;
 using GameHub.Entidades.Dtos;
 using GameHub.Negocio.Excepciones;
 using GameHub.Negocio.Servicios;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameHub.Api.Controllers;
@@ -11,6 +13,7 @@ namespace GameHub.Api.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class EstudiosController : GameHubControllerBase
 {
     private readonly IEstudioService _estudios;
@@ -23,6 +26,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Lista los estudios. Filtros opcionales por nombre y país (query string).</summary>
+    [AllowAnonymous]
     [HttpGet]
     [ProducesResponseType<List<EstudioDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<EstudioDto>>> Listar([FromQuery] string? nombre, [FromQuery] string? pais)
@@ -32,6 +36,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Obtiene un estudio por su Id.</summary>
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     [ProducesResponseType<EstudioDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -45,6 +50,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Ruta anidada: lista los videojuegos de un estudio.</summary>
+    [AllowAnonymous]
     [HttpGet("{estudioId:int}/videojuegos")]
     [ProducesResponseType<List<VideojuegoDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -58,6 +64,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Registra un estudio nuevo.</summary>
+    [Authorize(Roles = Roles.CatalogadorOCurador)]
     [HttpPost]
     [ProducesResponseType<EstudioDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
@@ -76,6 +83,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Actualiza un estudio existente.</summary>
+    [Authorize(Roles = Roles.CatalogadorOCurador)]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
@@ -98,6 +106,7 @@ public class EstudiosController : GameHubControllerBase
     }
 
     /// <summary>Elimina un estudio (solo si no tiene videojuegos).</summary>
+    [Authorize(Roles = Roles.Curador)]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

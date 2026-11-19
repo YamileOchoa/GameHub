@@ -1,6 +1,8 @@
+using GameHub.Entidades;
 using GameHub.Entidades.Dtos;
 using GameHub.Negocio.Excepciones;
 using GameHub.Negocio.Servicios;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GameHub.Api.Controllers;
@@ -11,6 +13,7 @@ namespace GameHub.Api.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class VideojuegosController : GameHubControllerBase
 {
     private readonly IVideojuegoService _videojuegos;
@@ -24,6 +27,7 @@ public class VideojuegosController : GameHubControllerBase
     /// Lista los videojuegos. Filtros opcionales por query string:
     /// titulo, genero, plataforma, precioMax y estudioId.
     /// </summary>
+    [AllowAnonymous]
     [HttpGet]
     [ProducesResponseType<List<VideojuegoDto>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<VideojuegoDto>>> Listar(
@@ -38,6 +42,7 @@ public class VideojuegosController : GameHubControllerBase
     }
 
     /// <summary>Obtiene un videojuego por su Id.</summary>
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     [ProducesResponseType<VideojuegoDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -51,6 +56,7 @@ public class VideojuegosController : GameHubControllerBase
     }
 
     /// <summary>Registra un videojuego nuevo.</summary>
+    [Authorize(Roles = Roles.CatalogadorOCurador)]
     [HttpPost]
     [ProducesResponseType<VideojuegoDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
@@ -75,6 +81,7 @@ public class VideojuegosController : GameHubControllerBase
     }
 
     /// <summary>Actualiza un videojuego existente.</summary>
+    [Authorize(Roles = Roles.CatalogadorOCurador)]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
@@ -97,6 +104,7 @@ public class VideojuegosController : GameHubControllerBase
     }
 
     /// <summary>Elimina un videojuego.</summary>
+    [Authorize(Roles = Roles.Curador)]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
