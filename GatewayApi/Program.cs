@@ -6,13 +6,10 @@ using Ocelot.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Tabla de rutas: en local ocelot.json; en la nube ocelot.Production.json.
 var archivoOcelot = builder.Environment.IsProduction() ? "ocelot.Production.json" : "ocelot.json";
 builder.Configuration.AddJsonFile(archivoOcelot, optional: false, reloadOnChange: true);
-// Las variables de entorno van después para poder sobrescribir valores (secretos y demo del 502).
 builder.Configuration.AddEnvironmentVariables();
 
-// 2. Validación del JWT: misma clave, emisor y audiencia que la API de la S14.
 var jwt = builder.Configuration.GetSection("Jwt");
 string Obligatorio(string nombre)
 {
@@ -43,7 +40,6 @@ builder.Services
         };
     });
 
-// 3. Ocelot
 builder.Services.AddOcelot(builder.Configuration);
 
 var app = builder.Build();

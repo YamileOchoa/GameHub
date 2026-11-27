@@ -9,13 +9,6 @@
      curador@gamehub.com      -> rol Curador
    ===================================================================== */
 
-IF DB_ID(N'GameHubDB') IS NULL
-    CREATE DATABASE GameHubDB;
-GO
-
-USE GameHubDB;
-GO
-
 /* ---------- Limpieza (primero la tabla hija, luego la padre) ---------- */
 IF OBJECT_ID(N'dbo.Videojuego', N'U') IS NOT NULL DROP TABLE dbo.Videojuego;
 IF OBJECT_ID(N'dbo.Estudio',    N'U') IS NOT NULL DROP TABLE dbo.Estudio;

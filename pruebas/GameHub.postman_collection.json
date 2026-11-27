@@ -1,16 +1,16 @@
 {
   "info": {
-    "name": "GameHub Gateway S15",
+    "name": "GameHub Gateway S15 - NUBE",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "gateway",
-      "value": "http://localhost:5000"
+      "value": "https://gamehub-gateway-m02j.onrender.com"
     },
     {
       "key": "tiendasDirecto",
-      "value": "http://localhost:5090"
+      "value": "https://gamehub-tiendas.onrender.com"
     },
     {
       "key": "tokenCatalogador",
